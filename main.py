@@ -1,14 +1,13 @@
 
 from equipment import Equipment, Laptop, ArduinoKit, Loan
-
+from datetime import date, timedelta
 
 equipment_list = []
 loan_list = []
 
-
 def display_menu():
     print("\n----LAB EQUIPMENT LOANS----")
-    print ("----------------------------")
+    print("----------------------------")
     print("1. Add Equipment")
     print("2. View Equipment")
     print("3. Search Equipment")
@@ -18,7 +17,6 @@ def display_menu():
     print("7. View Overdue Loans")
     print("8. Exit")
     print("----------------------------")
-
 
 def add_equipment():
     print("\n1. Laptop")
@@ -63,7 +61,6 @@ def add_equipment():
     equipment_list.append(item)
     print("Equipment added successfully!")
 
-
 def view_equipment():
     if not equipment_list:
         print("No equipment registered.")
@@ -73,7 +70,6 @@ def view_equipment():
 
     for item in equipment_list:
         print(item.display_details())
-
 
 def search_equipment():
     equipment_id = input("Enter equipment ID to search: ")
@@ -85,7 +81,6 @@ def search_equipment():
             return
 
     print("Equipment not found.")
-
 
 def update_equipment():
     equipment_id = input("Enter equipment ID to update: ")
@@ -103,6 +98,68 @@ def update_equipment():
 
     print("Equipment not found.")
 
+def borrow_equipment():
+    equipment_id = input("Enter equipment ID to borrow: ")
+
+    for item in equipment_list:
+        if item.get_id() == equipment_id:
+
+            if not item.is_available():
+                print("Equipment is already borrowed.")
+                return
+
+            borrower = input("Enter borrower name: ")
+
+            if not borrower.strip():
+                print("Borrower name cannot be empty.")
+                return
+
+            today = date.today()
+            due_date = today + timedelta(days=7)
+
+            loan_id = "L" + str(len(loan_list) + 1)
+
+            loan = Loan(
+                loan_id,
+                equipment_id,
+                borrower,
+                str(today),
+                str(due_date)
+            )
+
+            item.mark_borrowed()
+            loan_list.append(loan)
+
+            print("Equipment borrowed successfully!")
+            print("Loan ID:", loan_id)
+            print("Due date:", due_date)
+            return
+
+    print("Equipment not found.")
+
+def return_equipment():
+    equipment_id = input("Enter equipment ID to return: ")
+
+    for item in equipment_list:
+        if item.get_id() == equipment_id:
+
+            if item.is_available():
+                print("This equipment is not currently borrowed.")
+                return
+
+            for loan in loan_list:
+                if (loan.get_equipment_id() == equipment_id
+                        and loan.get_return_date() == ""):
+
+                    return_date = str(date.today())
+
+                    loan.return_item(return_date)
+                    item.mark_returned()
+
+                    print("Equipment returned successfully!")
+                    return
+
+    print("No active loan found for this equipment.")
 
 def main():
     while True:
@@ -119,18 +176,16 @@ def main():
         elif choice == "4":
             update_equipment()
         elif choice == "5":
-            print("Borrow Equipment selected.")
+            borrow_equipment()
         elif choice == "6":
-            print("Return Equipment selected.")
+            return_equipment()
         elif choice == "7":
             print("View Overdue Loans selected.")
         elif choice == "8":
             print("bye!")
             break
-
         else:
             print("Invalid choice.")
-
 
 if __name__ == "__main__":
     main()
