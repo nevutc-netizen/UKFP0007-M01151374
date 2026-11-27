@@ -7,7 +7,8 @@ loan_list = []
 
 
 def display_menu():
-    print("\n---- LAB EQUIPMENT LOAN SYSTEM ----")
+    print("\n----LAB EQUIPMENT LOANS----")
+    print ("----------------------------")
     print("1. Add Equipment")
     print("2. View Equipment")
     print("3. Search Equipment")
@@ -16,7 +17,7 @@ def display_menu():
     print("6. Return Equipment")
     print("7. View Overdue Loans")
     print("8. Exit")
-    print("-------------------------------------")
+    print("----------------------------")
 
 
 def add_equipment():
@@ -24,7 +25,6 @@ def add_equipment():
     print("2. Arduino Kit")
 
     choice = input("Select equipment type: ")
-
     equipment_id = input("Enter equipment ID: ")
 
     for item in equipment_list:
@@ -75,6 +75,35 @@ def view_equipment():
         print(item.display_details())
 
 
+def search_equipment():
+    equipment_id = input("Enter equipment ID to search: ")
+
+    for item in equipment_list:
+        if item.get_id() == equipment_id:
+            print("\nEquipment found:")
+            print(item.display_details())
+            return
+
+    print("Equipment not found.")
+
+
+def update_equipment():
+    equipment_id = input("Enter equipment ID to update: ")
+
+    for item in equipment_list:
+        if item.get_id() == equipment_id:
+            new_name = input("Enter new equipment name: ")
+
+            if item.set_name(new_name):
+                print("Equipment updated successfully!")
+            else:
+                print("Name cannot be empty.")
+
+            return
+
+    print("Equipment not found.")
+
+
 def main():
     while True:
         display_menu()
@@ -83,31 +112,24 @@ def main():
 
         if choice == "1":
             add_equipment()
-
         elif choice == "2":
             view_equipment()
-
         elif choice == "3":
-            print("Search Equipment selected.")
-
+            search_equipment()
         elif choice == "4":
-            print("Update Equipment selected.")
-
+            update_equipment()
         elif choice == "5":
             print("Borrow Equipment selected.")
-
         elif choice == "6":
             print("Return Equipment selected.")
-
         elif choice == "7":
             print("View Overdue Loans selected.")
-
         elif choice == "8":
-            print("Thank you for using the system!")
+            print("bye!")
             break
 
         else:
-            print("Invalid choice. Please select 1-8.")
+            print("Invalid choice.")
 
 
 if __name__ == "__main__":
