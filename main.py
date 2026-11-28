@@ -255,6 +255,27 @@ def return_equipment():
 
     print("No active loan found for this equipment.")
 
+
+def view_overdue_loans():
+    today = str(date.today())
+    found = False
+
+    print("\n===== OVERDUE LOANS =====")
+
+    for loan in loan_list:
+        if loan.is_overdue(today):
+            print("Loan ID:", loan.get_id())
+            print("Equipment ID:", loan.get_equipment_id())
+            print("Borrower:", loan.get_borrower())
+            print("Due Date:", loan.get_due_date())
+            print("------------------------")
+
+            found = True
+
+    if not found:
+        print("No overdue loans.")
+
+
 def main():
     while True:
         display_menu()
@@ -274,7 +295,7 @@ def main():
         elif choice == "6":
             return_equipment()
         elif choice == "7":
-            print("View Overdue Loans selected.")
+            view_overdue_loans()
         elif choice == "8":
             print("bye!")
             break
