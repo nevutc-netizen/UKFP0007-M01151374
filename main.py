@@ -111,22 +111,22 @@ def add_equipment():
     print("\n1. Laptop")
     print("2. Arduino Kit")
 
-    choice = input("Select equipment type: ")
-    equipment_id = input("Enter equipment ID: ")
+    choice = input("Select equipment type: ").strip()
+    equipment_id = input("Enter equipment ID: ").strip()
 
     for item in equipment_list:
         if item.get_id() == equipment_id:
             print("Equipment ID already exists.")
             return
 
-    name = input("Enter equipment name: ")
+    name = input("Enter equipment name: ").strip()
 
     if not equipment_id.strip() or not name.strip():
         print("ID and name cannot be empty.")
         return
 
     if choice == "1":
-        operating_system = input("Enter operating system: ")
+        operating_system = input("Enter operating system: ").strip()
 
         if not operating_system.strip():
             print("Operating system cannot be empty.")
@@ -135,7 +135,7 @@ def add_equipment():
         item = Laptop(equipment_id, name, operating_system)
 
     elif choice == "2":
-        components = input("Enter components: ")
+        components = input("Enter components: ").strip()
 
         if not components.strip():
             print("Components cannot be empty.")
@@ -162,7 +162,7 @@ def view_equipment():
         print(item.display_details())
 
 def search_equipment():
-    equipment_id = input("Enter equipment ID to search: ")
+    equipment_id = input("Enter equipment ID to search: ").strip()
 
     for item in equipment_list:
         if item.get_id() == equipment_id:
@@ -173,7 +173,7 @@ def search_equipment():
     print("Equipment not found.")
 
 def update_equipment():
-    equipment_id = input("Enter equipment ID to update: ")
+    equipment_id = input("Enter equipment ID to update: ").strip()
 
     for item in equipment_list:
         if item.get_id() == equipment_id:
@@ -191,7 +191,7 @@ def update_equipment():
 
 
 def borrow_equipment():
-    equipment_id = input("Enter equipment ID to borrow: ")
+    equipment_id = input("Enter equipment ID to borrow: ").strip()
 
     for item in equipment_list:
         if item.get_id() == equipment_id:
@@ -200,7 +200,7 @@ def borrow_equipment():
                 print("Equipment is already borrowed.")
                 return
 
-            borrower = input("Enter borrower name: ")
+            borrower = input("Enter borrower name: ").strip()
 
             if not borrower.strip():
                 print("Borrower name cannot be empty.")
@@ -231,7 +231,7 @@ def borrow_equipment():
     print("Equipment not found.")
 
 def return_equipment():
-    equipment_id = input("Enter equipment ID to return: ")
+    equipment_id = input("Enter equipment ID to return: ").strip()
 
     for item in equipment_list:
         if item.get_id() == equipment_id:
@@ -280,7 +280,7 @@ def main():
     while True:
         display_menu()
 
-        choice = input("Enter your choice (1-8): ")
+        choice = input("Enter your choice (1-8): ").strip()
 
         if choice == "1":
             add_equipment()
