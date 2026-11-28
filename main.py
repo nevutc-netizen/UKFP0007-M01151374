@@ -1,9 +1,98 @@
-
-from equipment import Equipment, Laptop, ArduinoKit, Loan
+import csv
 from datetime import date, timedelta
+from equipment import Equipment, Laptop, ArduinoKit, Loan
+
 
 equipment_list = []
 loan_list = []
+
+def save_data():
+    with open("equipment.csv", "w", newline="") as file:
+        writer = csv.writer(file)
+
+        writer.writerow(["ID", "Name", "Type", "Details", "Available"])
+
+        for item in equipment_list:
+            if isinstance(item, Laptop):
+                item_type = "Laptop"
+            else:
+                item_type = "ArduinoKit"
+
+            writer.writerow([
+                item.get_id(),
+                item.get_name(),
+                item_type,
+                item.get_details(),
+                item.is_available()
+            ])
+
+    with open("loans.csv", "w", newline="") as file:
+        writer = csv.writer(file)
+
+        writer.writerow([
+            "Loan ID", "Equipment ID", "Borrower",
+            "Loan Date", "Due Date", "Return Date"
+        ])
+
+        for loan in loan_list:
+            writer.writerow([
+                loan.get_id(),
+                loan.get_equipment_id(),
+                loan.get_borrower(),
+                loan.get_loan_date(),
+                loan.get_due_date(),
+                loan.get_return_date()
+            ])
+
+    print("Data saved successfully!")
+
+def load_data():
+    try:
+        with open("equipment.csv", "r", newline="") as file:
+            reader = csv.DictReader(file)
+
+            for row in reader:
+                if row["Type"] == "Laptop":
+                    item = Laptop(
+                        row["ID"],
+                        row["Name"],
+                        row["Details"]
+                    )
+                else:
+                    item = ArduinoKit(
+                        row["ID"],
+                        row["Name"],
+                        row["Details"]
+                    )
+
+                if row["Available"] == "False":
+                    item.mark_borrowed()
+
+                equipment_list.append(item)
+
+    except FileNotFoundError:
+        pass
+
+    try:
+        with open("loans.csv", "r", newline="") as file:
+            reader = csv.DictReader(file)
+
+            for row in reader:
+                loan = Loan(
+                    row["Loan ID"],
+                    row["Equipment ID"],
+                    row["Borrower"],
+                    row["Loan Date"],
+                    row["Due Date"]
+                )
+
+                if row["Return Date"]:
+                    loan.return_item(row["Return Date"])
+
+                loan_list.append(loan)
+
+    except FileNotFoundError:
+        pass
 
 def display_menu():
     print("\n----LAB EQUIPMENT LOANS----")
@@ -59,6 +148,7 @@ def add_equipment():
         return
 
     equipment_list.append(item)
+    save_data()
     print("Equipment added successfully!")
 
 def view_equipment():
@@ -90,6 +180,7 @@ def update_equipment():
             new_name = input("Enter new equipment name: ")
 
             if item.set_name(new_name):
+                save_data()
                 print("Equipment updated successfully!")
             else:
                 print("Name cannot be empty.")
@@ -97,6 +188,7 @@ def update_equipment():
             return
 
     print("Equipment not found.")
+
 
 def borrow_equipment():
     equipment_id = input("Enter equipment ID to borrow: ")
@@ -129,6 +221,7 @@ def borrow_equipment():
 
             item.mark_borrowed()
             loan_list.append(loan)
+            save_data()
 
             print("Equipment borrowed successfully!")
             print("Loan ID:", loan_id)
@@ -155,6 +248,7 @@ def return_equipment():
 
                     loan.return_item(return_date)
                     item.mark_returned()
+                    save_data()
 
                     print("Equipment returned successfully!")
                     return
@@ -188,4 +282,5 @@ def main():
             print("Invalid choice.")
 
 if __name__ == "__main__":
+    load_data()
     main()
