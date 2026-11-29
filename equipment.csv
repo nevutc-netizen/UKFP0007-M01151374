@@ -1,3 +1,5 @@
 ID,Name,Type,Details,Available
 LAP01,dell laptop,Laptop,windows,False
 LAP02,HP laptop,Laptop,windows,True
+LAP03,Lenovo laptop,Laptop,windows,True
+LAP04,APPLE MACBOOK NEO ,Laptop,Mac os,True

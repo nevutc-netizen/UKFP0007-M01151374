@@ -1,2 +1,4 @@
 Loan ID,Equipment ID,Borrower,Loan Date,Due Date,Return Date
 L1,LAP01,Nevish,2026-11-20,2026-11-27,
+L2,LAP03,Aadam,2026-11-29,2026-12-06,2026-11-29
+L3,LAP04,Aadam,2026-11-29,2026-12-06,2026-11-29

@@ -1,0 +1,74 @@
+
+LAB EQUIPMENT LOANS – TEST PLAN
+
+Test 1: Add Equipment
+Input: Valid laptop details (LAP02).
+Expected Result: Equipment is added successfully.
+Actual Result: Equipment was added successfully.
+Status: PASS
+
+Test 2: View Equipment
+Input: Select option 2.
+Expected Result: All registered equipment is displayed.
+Actual Result: Equipment list was displayed correctly.
+Status: PASS
+
+Test 3: Search Equipment
+Input: Search for LAP03.
+Expected Result: Correct equipment details are displayed.
+Actual Result: LAP03 was found successfully.
+Status: PASS
+
+Test 4: Update Equipment
+Input: Change LAP03 name to Lenovo laptop.
+Expected Result: Equipment name is updated.
+Actual Result: Name was updated successfully.
+Status: PASS
+
+Test 5: Duplicate Equipment ID
+Input: Enter an equipment ID that already exists.
+Expected Result: Duplicate ID is rejected.
+Actual Result: Program displayed the duplicate ID message.
+Status: PASS
+
+Test 6: Invalid Menu Choice
+Input: Enter an invalid menu choice.
+Expected Result: Invalid choice message is displayed.
+Actual Result: Program displayed the correct error message.
+Status: PASS
+
+Test 7: Borrow Equipment
+Input: Borrow available equipment LAP02.
+Expected Result: Loan is created with a due date.
+Actual Result: Equipment was borrowed successfully.
+Status: PASS
+
+Test 8: Return Equipment
+Input: Return LAP02.
+Expected Result: Equipment becomes available again.
+Actual Result: Equipment was returned successfully.
+Status: PASS
+
+Test 9: View Overdue Loans
+Input: Select option 7 with an overdue loan recorded.
+Expected Result: Overdue loan details are displayed.
+Actual Result: Overdue loan details were displayed correctly.
+Status: PASS
+
+Test 10: CSV Persistence
+Input: Close and restart the program.
+Expected Result: Previously saved equipment and loan records are loaded.
+Actual Result: Saved records appeared correctly after restarting.
+Status: PASS
+
+Test 11: Empty Equipment Details
+Input: Leave equipment ID or name empty.
+Expected Result: Program rejects empty details.
+Actual Result: Empty details were rejected.
+Status: PASS
+
+Test 12: Empty Borrower Name
+Input: Leave borrower name empty.
+Expected Result: Program rejects the empty name.
+Actual Result: Empty borrower name was rejected.
+Status: PASS
