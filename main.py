@@ -162,7 +162,7 @@ def view_equipment():
         print(item.display_details())
 
 def search_equipment():
-    equipment_id = input("Enter equipment ID to search: ").strip()
+    equipment_id = input("Enter equipment ID: ").strip()
 
     for item in equipment_list:
         if item.get_id() == equipment_id:
